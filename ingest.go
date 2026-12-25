@@ -86,11 +86,8 @@ func (p *plugin) ingest(a bluetooth.AdvertisementEvent) {
 		dev.known.LocalName = a.LocalName
 	}
 
-	if dev.LocalName == "" {
-		dev.Name = dev.ReportedName
-	} else {
-		dev.Name = dev.LocalName
-	}
+	keepServiceData(&dev.known, a.ServiceData)
+	dev.chooseName()
 
 	addUUIDs(dev, a.ServiceUUIDs)
 	dev.known.ServiceUUIDs = dev.UUIDs
@@ -123,6 +120,8 @@ func (p *plugin) ingest(a bluetooth.AdvertisementEvent) {
 				p.log.Debug("device identified", "name", dev.Name, "address", dev.Address, "makeAndModel", model.Name())
 
 				dev.model, dev.impl = model, model.New()
+				dev.defaultName = p.defaultNameOf(model, dev.Address)
+				dev.chooseName()
 				p.applyKind(dev, model.Kind(), model.Name())
 
 				changed = true
@@ -142,6 +141,46 @@ func (p *plugin) ingest(a bluetooth.AdvertisementEvent) {
 	if dev.DeviceType != common.Unknown && changed {
 		p.broadcastStateChangedEvent(dev)
 	}
+}
+
+// maxKeptServiceData is how many service UUIDs a device's service data is kept for. A device has one or two; the limit is so
+// that a device that makes them up cannot grow the record without bound.
+const maxKeptServiceData = 4
+
+// keepServiceData keeps the latest service data of each UUID, copied, in the fields a model is asked to Identify from. The
+// manufacturer data is not kept: for some devices each reading is a new key. Service data is a fixed frame under one UUID, and is
+// what a device that lists no services identifies itself by (a SwitchBot's first byte says which kind it is).
+func keepServiceData(known *bluetooth.Fields, data map[string][]byte) {
+	for uuid, bytes := range data {
+		if _, kept := known.ServiceData[uuid]; !kept && len(known.ServiceData) >= maxKeptServiceData {
+			continue
+		}
+
+		if known.ServiceData == nil {
+			known.ServiceData = make(map[string][]byte, len(data))
+		}
+
+		known.ServiceData[uuid] = append(known.ServiceData[uuid][:0:0], bytes...)
+	}
+}
+
+// defaultNameOf is the name a model gives a device of its own that nobody has named, or "" if it gives none. It is someone else's
+// code, so a panic is no name.
+func (p *plugin) defaultNameOf(model bluetooth.DeviceModel, address string) (name string) {
+	namer, ok := model.(bluetooth.DefaultNamer)
+	if !ok {
+		return ""
+	}
+
+	defer func() {
+		if r := recover(); r != nil {
+			p.log.Error("a model panicked giving a device a default name", "model", model.Name(), "address", address, "panic", r)
+
+			name = ""
+		}
+	}()
+
+	return namer.DefaultName(address)
 }
 
 // hearSignal notes how the source heard the device, and sets the device's signal to the strongest of the sources that have

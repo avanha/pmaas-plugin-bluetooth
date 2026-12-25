@@ -558,7 +558,7 @@ func TestThermometerTemplate_ShowsTheReadingAndTheBatteryIcon(t *testing.T) {
 
 	now := time.Now()
 	var out strings.Builder
-	reading := publishedWirelessThermometer{environmental.WirelessThermometer{
+	reading := publishedWirelessThermometer{WirelessThermometer: environmental.WirelessThermometer{
 		Name:        "Basement",
 		RSSIData:    environmental.RSSIData{RSSI: -60, LastUpdateTime: now},
 		BatteryData: environmental.BatteryData{Level: 15, LastUpdateTime: now},
@@ -583,7 +583,7 @@ func TestThermometerTemplate_ShowsTwoDecimalsOfTemperatureAndOneOfHumidityWhatev
 	}
 
 	var out strings.Builder
-	reading := publishedWirelessThermometer{environmental.WirelessThermometer{
+	reading := publishedWirelessThermometer{WirelessThermometer: environmental.WirelessThermometer{
 		Name:       "Basement",
 		SensorData: environmental.SensorData{HasData: true, Temperature: 21.123456, HasHumidity: true, Humidity: 36.987654, LastUpdateTime: time.Now()},
 	}}

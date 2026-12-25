@@ -71,6 +71,10 @@ type device struct {
 	// Indicates that the device is using a temporary MAC address.  Devices with temporary addresses age out sooner.
 	temporary bool
 
+	// defaultName is what the device's model calls it, if it does, for a device that has neither a name of its own nor one from the
+	// assembly (see bluetooth.DefaultNamer).
+	defaultName string
+
 	// viewGiven is that the device's entity has a view (see giveView).
 	viewGiven bool
 
@@ -89,6 +93,18 @@ type device struct {
 
 	// Signals tracks how each source hears the device, by the source's entity ID.
 	signals map[string]signal
+}
+
+// chooseName sets the name the device is shown by: the one the assembly gave it, else the one it advertises, else its model's.
+func (d *device) chooseName() {
+	switch {
+	case d.LocalName != "":
+		d.Name = d.LocalName
+	case d.ReportedName != "":
+		d.Name = d.ReportedName
+	default:
+		d.Name = d.defaultName
+	}
 }
 
 // Signal captures the RSSI and time of the most recent advertisement.
@@ -120,6 +136,11 @@ var publishedDeviceType = reflect.TypeOf((*publishedDevice)(nil)).Elem()
 
 type publishedWirelessThermometer struct {
 	environmental.WirelessThermometer
+
+	// Address is shown on the card if it is set. It is set for the plugin's own list, which is where a device is found to be
+	// configured by its address, and not for the view of the thermometer on a page of many plugins' entities, which is a house's, not
+	// the airwaves'.
+	Address string
 }
 
 // Force implementation of Sortable
@@ -331,7 +352,7 @@ func (p *plugin) listItems() []interface{} {
 	}
 
 	for _, device := range p.devices {
-		if device.ReportedName == "" && device.LocalName == "" {
+		if device.ReportedName == "" && device.LocalName == "" && device.defaultName == "" {
 			continue
 		}
 
@@ -343,7 +364,7 @@ func (p *plugin) listItems() []interface{} {
 		var pd Sortable
 
 		if isThermometer(device.DeviceType) {
-			pd = publishedWirelessThermometer{device.WirelessThermometer}
+			pd = publishedWirelessThermometer{WirelessThermometer: device.WirelessThermometer, Address: device.Address}
 		} else {
 			pd = publishedDevice{
 				dev:            *device,
@@ -371,11 +392,14 @@ func (p *plugin) listItems() []interface{} {
 }
 
 func ChoosePublishedDeviceName(dev *device) string {
-	if dev.LocalName == "" {
+	switch {
+	case dev.LocalName != "":
+		return dev.LocalName
+	case dev.ReportedName != "":
 		return dev.ReportedName
+	default:
+		return dev.defaultName
 	}
-
-	return dev.LocalName
 }
 
 func (p *plugin) Start() {
@@ -545,7 +569,7 @@ func (p *plugin) giveView(dev *device) {
 		}
 
 		return spi.EntityView{
-			Key: "bluetooth/" + address, Category: group.CategoryThermometers, Value: publishedWirelessThermometer{current.WirelessThermometer},
+			Key: "bluetooth/" + address, Category: group.CategoryThermometers, Value: publishedWirelessThermometer{WirelessThermometer: current.WirelessThermometer},
 		}, nil
 	})
 	if err != nil {

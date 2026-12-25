@@ -10,6 +10,7 @@
             </div>
         {{end}}
     </div>
+    {{if .Address}}<div class="device-address">{{.Address | html}}</div>{{end}}
     {{if .SensorData.IsEmpty}}
         <div class="info-row"><div class="address">Waiting for data</div></div>
     {{else}}

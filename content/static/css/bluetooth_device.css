@@ -63,3 +63,8 @@
 .entity-bluetooth-device .title-row .battery-data i.low {
     color: #d0021b;
 }
+
+.entity-bluetooth-device .device-address {
+    color: gray;
+    font-size: 0.85em;
+}
