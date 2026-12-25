@@ -17,7 +17,7 @@ type PluginConfig struct {
 	// ListAllDevices is whether to keep a list of every named device the sources hear, wanted or not, and show it on the
 	// page: it is how to find the address of one to configure. The default is true. A device that is not wanted costs a
 	// sighting a minute while it is heard, and is forgotten when many more have been heard, or sooner if its address changes
-	// (a phone's does about every quarter of an hour). Turn it off and only what the models recognise and what is configured
+	// (a phone's does about every quarter of an hour). Turn it off and only what the models recognize and what is configured
 	// is listed.
 	ListAllDevices bool
 
@@ -51,7 +51,7 @@ func NewPluginConfig() PluginConfig {
 	}
 }
 
-// Recognize adds models of devices to recognise without their being configured: the sources are asked for what the models want,
+// Recognize adds models of devices to recognize without their being configured: the sources are asked for what the models want,
 // and a device that one of them identifies becomes an entity. The devices module (pmaas-bluetooth-devices) has them, and
 // devices.All() is all of them. A model whose name has been added already is ignored, so overlapping lists are harmless.
 func (c *PluginConfig) Recognize(models ...bluetooth.DeviceModel) {
@@ -128,7 +128,7 @@ func validateConfigured(device bluetooth.ConfiguredDevice) error {
 }
 
 // AddThermometer names a thermometer by its address, so that it is a thermometer from the first advertisement and the
-// bluetooth plugin asks the sources for it. What it is, is for the models to recognise (see Recognize); to say what it is, use
+// bluetooth plugin asks the sources for it. What it is, is for the models to recognize (see Recognize); to say what it is, use
 // a device package's builder with Add. The address is any case, with ":" or "-"; it panics if it is not an address or has been
 // added already, like regexp.MustCompile does for a pattern that can't be: it is written in the program.
 //

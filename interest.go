@@ -6,7 +6,7 @@ import (
 	"github.com/avanha/pmaas-spi/bluetooth"
 )
 
-// interest is what the sources are to forward: whatever the models recognise, and every device the assembly named. Sensors
+// interest is what the sources are to forward: whatever the models recognize, and every device the assembly named. Sensors
 // repeat themselves, so they are coalesced unless a device's rules say otherwise (a button's frames are not).
 func (p *plugin) interest() []bluetooth.Rule {
 	var rules []bluetooth.Rule

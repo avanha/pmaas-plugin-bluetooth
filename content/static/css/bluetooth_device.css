@@ -14,11 +14,11 @@
 }
 
 .entity-bluetooth-device .title-row .rssi-data {
-    color: grey;
+    color: gray;
 }
 
 .entity-bluetooth-device .title-row .battery-data {
-    color: grey;
+    color: gray;
     margin-left: 5px;
 }
 
@@ -38,7 +38,7 @@
 .entity-bluetooth-device .info-row .timestamp {
     display: flex;
     flex-flow: row nowrap;
-    color: grey;
+    color: gray;
     /*gap: 5px;*/
 }
 
@@ -50,12 +50,12 @@
     content: ":";
 }
 .entity-bluetooth-device .info-row .address .temporary {
-    color: grey;
+    color: gray;
     font-size: 0.85em;
 }
 
 .entity-bluetooth-device .info-row .address .kind {
-    color: grey;
+    color: gray;
     font-size: 0.85em;
     margin-left: 5px;
 }

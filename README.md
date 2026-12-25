@@ -1,7 +1,7 @@
 # A PMAAS Plugin for Bluetooth BLE Beacons
 
 Takes Bluetooth LE advertisements from any number of *sources*, works out what the devices are, and publishes them as entities.
-What a device *is* (recognising it, decoding what it advertises) is not here: it is in *device models*, which come from
+What a device *is* (recognizing it, decoding what it advertises) is not here: it is in *device models*, which come from
 [`pmaas-bluetooth-devices`](../pmaas-bluetooth-devices) or any module that writes one (see `DEVICE_MODELS.md`). This plugin
 does everything that is the same for every device: merging sources, aging, what to ask the sources for, the entities and the
 page. It does not listen to a radio itself:
@@ -19,7 +19,7 @@ coreConfig.AddPlugin(bluetooth.NewPlugin(conf), config.PluginConfig{})
 ```
 
 **Finding a device to configure.** The page lists every *named* device the sources hear, not only the ones that are
-recognised or configured, with its address, signal and when it was last heard, which is how to find the address to give to
+recognized or configured, with its address, signal and when it was last heard, which is how to find the address to give to
 `AddThermometer`. The sources can't forward everything, so for a device that isn't wanted they send a *sighting* (the name, the
 services and who made it, no data) at most once a minute while it is heard, and at once when its name is first learned.
 Devices are kept until more than a hundred are held, when the one heard from longest ago goes. A device whose address is
@@ -27,7 +27,7 @@ about to change anyway (a private random address: phones, watches, trackers, whi
 so) is marked "changes address" on the page, is let go after ten minutes without being heard, and goes first when room is
 needed, so the list isn't a litter of dead phones. Set `ListAllDevices = false` to turn the list off.
 
-It tells the sources what it wants, with an `InterestEvent` (what the models recognise, and every device named in the
+It tells the sources what it wants, with an `InterestEvent` (what the models recognize, and every device named in the
 configuration), so that the many advertisements nobody wants are dropped where they are heard. Nothing is forwarded until it
 has said so, so a source added without this plugin does nothing.
 
@@ -67,7 +67,7 @@ An ESPHome proxy is switched to the mode the plugin asks for when it connects, w
 **Inkbird IBS-TH.** It gives its name (`sps`) *and its reading* only in a scan response, which a passive scan never asks for: the
 frames a passive scan hears of it are just flags and a service UUID. So an Inkbird has to be configured by address and told what it
 is, `config.Add(inkbird.Thermometer("49:22:01:23:0A:1B", "Patio"))` (the service UUID it lists, `fff0`, is used by other gadgets, so
-it is not safe to recognise it by), and the plugin scans actively for a while every so often when one is configured: the first
+it is not safe to recognize it by), and the plugin scans actively for a while every so often when one is configured: the first
 window as it starts, then every `ActiveScanEvery` (default 3 minutes) for `ActiveScanFor` (default 30 seconds). The rest of the time
 the scan is passive. Set `ActiveScan` to scan actively all the time instead, which is also what to turn on while finding out what an
 unknown device advertises. A BlueZ source (the Pi's own radio) scans actively whatever it is asked, so this is only about proxies.

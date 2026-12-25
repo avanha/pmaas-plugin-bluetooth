@@ -4,12 +4,12 @@ Status: built, 2026-10-19 (not yet released). Phases 1-4 are done; the guide (ph
 built thing differs from the text below: `DeviceModel` and `ConfiguredDevice` have a `Kind()` (thermometer or button), `Result` has
 `Millivolts`, `Addressed`, `MakeAndModeler`, `Validator` and `ButtonBinder` are optional interfaces, builders are `bluecharm.Button`,
 `inkbird.Thermometer`, `govee.Thermometer` and `bluetooth.IBeaconButton`, the press logic is `IBeaconPresses` in spi (so the
-BlueCharm package reuses it), and `AddThermometer` stays, to name a device that models recognise. Only a button with a fixed
+BlueCharm package reuses it), and `AddThermometer` stays, to name a device that models recognize. Only a button with a fixed
 address is supported.
 
 ## Goal
 
-What a device *is* (recognising it, decoding its advertisements) moves out of this plugin into separate modules. Someone with a
+What a device *is* (recognizing it, decoding its advertisements) moves out of this plugin into separate modules. Someone with a
 new kind of device writes a module and imports it in their assembly. They don't touch this plugin or a source.
 
 This plugin keeps everything that is the same for every device: sources in, merging, aging, interests, entities, the page.
@@ -137,7 +137,7 @@ advertise little unless an app does.
 
 ## Phases
 
-Each is releasable, and behaviour doesn't change until the last.
+Each is releasable, and behavior doesn't change until the last.
 
 1. spi: the interfaces, the test kit, docs.
 2. This plugin uses them internally; Govee, Inkbird and the iBeacon button become in-tree models and builders. The old config

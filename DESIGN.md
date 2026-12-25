@@ -38,7 +38,7 @@ So the plugin is split along the line "advertisements in, entities out":
 From a proxy on the IoT network (ESPHome 2026.8.0, native API 1.15, encrypted), three captures over about eight minutes:
 
 * About 22 advertisements/s, in batches of about 5, across 44 to 46 addresses. Roughly 80% of the addresses use random
-  (rotating) addresses: Apple devices and neighbours' gear. Nine addresses are public: the Govee H5075s, the Inkbird,
+  (rotating) addresses: Apple devices and neighbors' gear. Nine addresses are public: the Govee H5075s, the Inkbird,
   and a few others.
 * The Govee H5075s advertise every 5 to 20 s, depending on distance; the Inkbird (`sps`) about every 2 to 3 s, with its reading in the
   manufacturer-ID bytes.
@@ -187,7 +187,7 @@ The same device is often heard by several sources.
 
 ### Pressing a button
 
-*Open: depends on the BC011's trigger behaviour, which we have not yet captured.* The likely shape: a parser turns the
+*Open: depends on the BC011's trigger behavior, which we have not yet captured.* The likely shape: a parser turns the
 frame (or its appearance) into a `bluetooth.ButtonPressedEvent{Address, Name, Time, Count}` once per press. A beacon
 that repeats a frame for several seconds must give one event, so the parser debounces on the frame's counter if it has
 one, or on the frame appearing after a gap.
@@ -241,7 +241,7 @@ Everything that is BlueZ, and nothing else.
 
 * `ParseAdvertisingData` and `Rule.Matches`: table tests, and fuzzing for the decoder (malformed length bytes).
 * `Coalescer`: `testing/synctest` bubbles with the virtual clock. Leading edge, window, heartbeat, Immediate.
-* Parsers: pure functions over captured frames. The captures from the proxy (own devices only; neighbours' addresses
+* Parsers: pure functions over captured frames. The captures from the proxy (own devices only; neighbors' addresses
   are not kept) become fixtures, with a replay helper that feeds `AdvertisementEvent`s to the plugin.
 * The `bluetooth` plugin: a fake source that broadcasts scripted events, bubble tests for merging, dedupe across sources,
   interest rebroadcast and expiry, and the source going away.
@@ -261,10 +261,10 @@ Everything that is BlueZ, and nothing else.
 
 Each is shippable on its own.
 
-1. **Contract.** `pmaas-spi/bluetooth`: events, `Rule`, `Coalescer`, `ParseAdvertisingData`, with tests. No behaviour change.
+1. **Contract.** `pmaas-spi/bluetooth`: events, `Rule`, `Coalescer`, `ParseAdvertisingData`, with tests. No behavior change.
    *Done, unreleased.*
 2. **Parsers.** Decouple Govee and Inkbird from BlueZ, move them under the `bluetooth` plugin as pure functions with
-   fixtures. The existing scanner is adapted to feed them. No behaviour change.
+   fixtures. The existing scanner is adapted to feed them. No behavior change.
 3. **BlueZ extracted.** `pmaas-plugin-bluez` emits advertisements and registers a source; `bluetooth` consumes events
    and publishes interest. Same devices as today, new wiring. *Done, unreleased, and not yet run against a real adapter.*
    Differences from the plan: the page does not yet show sources or a best source; a reading seen by two sources is not
@@ -273,7 +273,7 @@ Each is shippable on its own.
    *Done, unreleased, and not yet run against the real proxy through the plugin (the captures were).* Differences from the plan:
    each proxy has its own `Coalescer` over one shared `bluetooth.Interests`, so every proxy that hears a sensor reports it;
    a truncated final structure is trimmed away, not an error.
-5. **Buttons.** The press event and its parser, once the BC011's behaviour is captured; the event-driven automation trigger
+5. **Buttons.** The press event and its parser, once the BC011's behavior is captured; the event-driven automation trigger
    is its own piece of work.
 
 ## Later: two-way
@@ -313,7 +313,7 @@ the advertisements of, at most that often for each device and at once when its n
 name, the services and the companies seen over time (so who made it), the signal and the time, and nothing of what the
 device said. A `SightingTracker`, one for each place a source hears from, decides when. The plugin turns a sighting into an
 advertisement with nothing to decode and ingests it, so a device is merged, identified, given a per-source signal and
-aged exactly as one that is forwarded, but it is never registered or announced unless a parser recognises it.
+aged exactly as one that is forwarded, but it is never registered or announced unless a parser recognizes it.
 
 A random address that is not static (its top two bits are not `11`) is private and changes about every fifteen minutes
 (`bluetooth.IsTemporaryAddress`). Such a device is marked on the page, is dropped after ten minutes unheard, and is the
@@ -325,7 +325,7 @@ first to go when the hundred-device limit is reached. A named device from the co
    presses, from a proxy with a higher scan duty cycle (the stock package scans a small fraction of the time; try
    interval 100 ms, window 60 ms and watch the proxy's Wi-Fi).
 2. **Identical repeats from BlueZ.** If the button repeats one frame, BlueZ's property model hides the repeats. Then the
-   press must be recognised by the frame appearing after silence, or the button must be heard by a proxy.
+   press must be recognized by the frame appearing after silence, or the button must be heard by a proxy.
 3. **Passive or active.** Names live in scan responses on some devices; the measured proxy merges them, so passive may
    suffice. Test before relying on it.
 4. **Batching on the bus.** One event per advertisement is simplest. If the counters show trouble, batch per source, per native API message.

@@ -17,7 +17,7 @@ import (
 	environmental "github.com/avanha/pmaas-spi/environment"
 )
 
-// fakeModel recognises a device by the name it advertises, and reads the temperature from the first byte of its manufacturer data
+// fakeModel recognizes a device by the name it advertises, and reads the temperature from the first byte of its manufacturer data
 // under company 0xFFFF. hear can be replaced to do something else.
 type fakeModel struct {
 	hear func(a *bluetooth.AdvertisementEvent) bluetooth.Result
@@ -62,14 +62,14 @@ func fixtureWith(t *testing.T, config PluginConfig) (*fixture, *bytes.Buffer) {
 	return f, logged
 }
 
-func TestRecognize_OnlyTheModelsGivenAreRecognisedAndTheSourcesAreAskedForThem(t *testing.T) {
+func TestRecognize_OnlyTheModelsGivenAreRecognizedAndTheSourcesAreAskedForThem(t *testing.T) {
 	config := NewPluginConfig()
 	f, _ := fixtureWith(t, config)
 
 	f.hear("s", goveeAddress, -61, goveeFrame)
 
 	if dev := f.device(goveeAddress); dev.DeviceType != common.Unknown {
-		t.Errorf("a Govee was recognised though no model was given: %+v", dev)
+		t.Errorf("a Govee was recognized though no model was given: %+v", dev)
 	}
 
 	if rules := f.container.interests()[0].Rules; len(rules) != 0 {
@@ -87,7 +87,7 @@ func TestRecognize_AModelGivenTwiceCountsOnce(t *testing.T) {
 	}
 }
 
-func TestModel_AThirdPartyModelIsRecognisedAndReported(t *testing.T) {
+func TestModel_AThirdPartyModelIsRecognizedAndReported(t *testing.T) {
 	config := NewPluginConfig()
 	config.Recognize(&fakeModel{})
 	f, _ := fixtureWith(t, config)

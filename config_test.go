@@ -24,7 +24,7 @@ func TestAddThermometer_DuplicateAddressPanicsNamingTheExistingDevice(t *testing
 	config.AddThermometer("AA:BB:CC:DD:EE:FF", "Attic")
 }
 
-func TestAddThermometer_TheAddressIsNormalisedAndAMalformedOneIsRefused(t *testing.T) {
+func TestAddThermometer_TheAddressIsNormalizedAndAMalformedOneIsRefused(t *testing.T) {
 	config := NewPluginConfig()
 	config.AddThermometer("a4-c1-38-cc-e2-f0", "Garage")
 

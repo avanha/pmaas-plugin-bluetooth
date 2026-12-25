@@ -284,7 +284,7 @@ func TestStart_RegistersWhatWasConfiguredListensAndSaysWhatIsWanted(t *testing.T
 		t.Fatalf("interests %+v", interests)
 	}
 
-	// What the parsers recognise, and the configured device by its address.
+	// What the parsers recognize, and the configured device by its address.
 	names := map[string]bool{}
 	for _, r := range interests[0].Rules {
 		names[r.Name] = true
@@ -321,7 +321,7 @@ func TestInterest_IsSaidAgainEveryMinuteAndWithdrawnWhenItStops(t *testing.T) {
 	}
 }
 
-func TestAdvertisement_AGoveeIsRecognisedRegisteredAndReported(t *testing.T) {
+func TestAdvertisement_AGoveeIsRecognizedRegisteredAndReported(t *testing.T) {
 	f := newFixture(t, NewPluginConfig())
 
 	f.hear("src1", goveeAddress, -61, goveeFrame)
@@ -343,7 +343,7 @@ func TestAdvertisement_AGoveeIsRecognisedRegisteredAndReported(t *testing.T) {
 	}
 }
 
-func TestAdvertisement_AnInkbirdIsRecognisedByItsNameAndService(t *testing.T) {
+func TestAdvertisement_AnInkbirdIsRecognizedByItsNameAndService(t *testing.T) {
 	f := newFixture(t, NewPluginConfig())
 
 	f.hear("src1", inkbirdAddres, -90, inkbirdFrame)
@@ -442,7 +442,7 @@ func TestAdvertisement_TheStrongestSourceThatHasHeardLatelyIsTheSignal(t *testin
 	}
 }
 
-func TestAdvertisement_ADeviceNobodyRecognisedIsKeptButNotRegisteredOrBroadcastAndIsListedByName(t *testing.T) {
+func TestAdvertisement_ADeviceNobodyRecognizedIsKeptButNotRegisteredOrBroadcastAndIsListedByName(t *testing.T) {
 	f := newFixture(t, NewPluginConfig())
 
 	raw := []byte{0x06, 0x09, 'P', 'h', 'o', 'n', 'e'}
@@ -502,7 +502,7 @@ func TestAdvertisement_ADevicesAdvertisementsAreMergedSoANameAndAReadingFromDiff
 	})
 
 	if f.device(goveeAddress).DeviceType != common.ThermometerAndHygrometer {
-		t.Fatal("not recognised by its name and service alone")
+		t.Fatal("not recognized by its name and service alone")
 	}
 
 	// Then a reading with neither.
@@ -676,7 +676,7 @@ func TestSightings_ADeviceWithAnAddressThatChangesIsSaidToBe(t *testing.T) {
 	}
 }
 
-func TestSightings_ASightingOfSomethingTheParsersRecogniseMakesItAThermometer(t *testing.T) {
+func TestSightings_ASightingOfSomethingTheParsersRecognizeMakesItAThermometer(t *testing.T) {
 	f := newFixture(t, NewPluginConfig())
 
 	f.container.deliver(bluetooth.SightingEvent{
@@ -725,7 +725,7 @@ func TestAging_ARegisteredDeviceThatIsLetGoIsDeregisteredAndAConfiguredOneIsNeve
 	config.AddThermometer("4A:00:00:00:00:01", "Configured") // an address that would change, named in the configuration
 	f := newFixture(t, config)
 
-	// A recognised device that happens to have an address that changes.
+	// A recognized device that happens to have an address that changes.
 	f.container.deliver(bluetooth.SightingEvent{
 		Source: "src", Address: "4B:00:00:00:00:02", AddressType: bluetooth.AddressRandom, Time: epoch,
 		LocalName: "GVH5075_0002", ServiceUUIDs: []string{bluetooth.UUID16(0xec88)},

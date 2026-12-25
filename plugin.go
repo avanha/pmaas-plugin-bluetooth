@@ -164,7 +164,7 @@ type plugin struct {
 	container spi.IPMAASContainer
 	devices   map[string]*device
 
-	// models are what the assembly asked to have recognised, configuredDevices what it configured, buttonDevices the ones that are
+	// models are what the assembly asked to have recognized, configuredDevices what it configured, buttonDevices the ones that are
 	// buttons (watched from the start, by address), and claimers those that claim by more than a fixed address.
 	models            []bluetooth.DeviceModel
 	configuredDevices []bluetooth.ConfiguredDevice
